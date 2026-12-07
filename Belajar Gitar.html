@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Gitar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap">
+<style>
+:root{--bg:#e9edf0;--card:#fff;--ink:#2a1713;--mute:#6b5a55;--line:#cfd6db;--acc:#9a6200;--accbg:#f6e7c8;--wood:#3b211b;--onwood:#f0e4cf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#170f0d;--card:#251713;--ink:#f0e4cf;--mute:#b8a595;--line:#43302a;--acc:#e3b04b;--accbg:#3a2a12;--wood:#0f0807;--onwood:#f0e4cf}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#170f0d;--card:#251713;--ink:#f0e4cf;--mute:#b8a595;--line:#43302a;--acc:#e3b04b;--accbg:#3a2a12;--wood:#0f0807;--onwood:#f0e4cf}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+header{background:var(--wood);color:var(--onwood);padding:22px 20px 18px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(227,176,75,.22) 46px 48px);pointer-events:none}
+header h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.02em;position:relative}
+header p{margin:4px 0 12px;opacity:.8;position:relative}
+.bar{height:8px;background:rgba(255,255,255,.18);border-radius:4px;position:relative;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#e3b04b;transition:width .3s}
+.pl{font-size:13px;margin-top:6px;position:relative;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 14px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .ck{margin-left:auto;font-size:13px;color:var(--mute);font-weight:400}
+details[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:12px 0 14px}.body p{margin:0 0 10px}.body ol,.body ul{margin:0 0 10px;padding-left:20px}
+.pat{font-size:26px;letter-spacing:.2em;background:var(--accbg);color:var(--acc);border-radius:8px;padding:8px 12px;text-align:center;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+.done{border:1px solid var(--acc);background:none;color:var(--acc);border-radius:20px;padding:8px 16px;font-weight:600}
+.done.on{background:var(--acc);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.ch b{display:block;font-size:20px}.ch small{color:var(--mute)}
+.ch svg{width:100%;max-width:110px;height:auto}
+.ch svg .l{stroke:var(--ink)}.ch svg .d{fill:var(--acc)}.ch svg text{fill:var(--ink);font:12px sans-serif}
+.strs{display:grid;gap:10px}
+.s{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px 16px;text-align:left}
+.s:active,.s.p{background:var(--accbg);border-color:var(--acc)}
+.s b{font-size:26px;width:40px}.s span{color:var(--mute)}.mic{margin:0 0 14px}.rd{display:flex;align-items:baseline;gap:12px;margin:12px 0 8px}.rd b{font-size:44px;line-height:1;min-width:70px}.rd span{color:var(--mute)}.meter{position:relative;height:14px;border-radius:7px;background:var(--line);overflow:hidden}.meter::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--ink);opacity:.5}.meter i{position:absolute;top:0;bottom:0;left:50%;width:14px;margin-left:-7px;border-radius:7px;background:var(--mute);transition:left .1s,background .1s}.meter i.ok{background:#2e9b5a}
+h2{margin:4px 0 12px;font-size:22px}
+.note{color:var(--mute);font-size:14px;margin:0 0 12px}.tp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tp button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:8px 14px;font-weight:600}.tp button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}.tn{margin:0 0 14px;font-size:14px;background:var(--accbg);color:var(--ink);border-radius:8px;padding:10px 12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--wood);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--onwood);opacity:.65;padding:14px 4px;font-weight:600;border-top:3px solid transparent}
+nav button.on{opacity:1;border-top-color:#e3b04b;color:#e3b04b}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Belajar Gitar</h1>
+  <p>Dari nol sampai bisa memainkan lagu pertama.</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="pl" id="pl"></div>
+</header>
+<main>
+  <section id="t-lesson" class="on"><div id="lessons"></div></section>
+  <section id="t-chord"><h2>Kunci dasar</h2><p class="note">Angka di bawah diagram menunjukkan jari: 1 telunjuk, 2 tengah, 3 manis, 4 kelingking. Lingkaran kosong = senar dipetik terbuka, X = tidak dipetik.</p><div class="grid" id="chords"></div></section>
+  <section id="t-tune"><h2>Stem gitar</h2><p class="note">Ketuk senar untuk mendengar nadanya, lalu putar tuning key sampai suara gitarmu sama. Urutan dari senar paling tebal (6) ke paling tipis (1).</p><div class="tp" id="tp" role="group" aria-label="Pilih tuning"></div><p class="tn" id="tn"></p><div class="mic"><button id="mb" class="done">Aktifkan mikrofon</button><p class="note" id="me" role="status"></p><div id="mr" hidden><div class="rd"><b id="mn">-</b><span id="mc"></span></div><div class="meter"><i id="nd"></i></div><p class="note" id="mh" role="status"></p></div></div><div class="strs" id="strs"></div></section>
+</main>
+<nav>
+  <button data-t="t-lesson" class="on">Pelajaran</button>
+  <button data-t="t-chord">Kunci</button>
+  <button data-t="t-tune">Stem</button>
+</nav>
+<script>
+var LESSONS=[
+{t:"Kenali gitarmu",h:"<p>Gitar punya tiga bagian utama: kepala (tempat tuning key), leher (tempat jarimu menekan senar), dan badan (tempat senar dipetik).</p><p>Ada 6 senar. Dari yang paling tebal ke paling tipis namanya <b>E A D G B E</b>. Pelesetan untuk mengingat: <i>Eko Aku Dapat Gitar Baru Eh</i>.</p><p>Sebelum lanjut, stem dulu di tab Stem.</p>"},
+{t:"Posisi duduk dan tangan",h:"<ol><li>Duduk tegak, badan gitar di atas paha kanan (kidal: paha kiri).</li><li>Ibu jari tangan penekan senar bertumpu di belakang leher, bukan melingkar ke atas.</li><li>Tekan senar dekat besi fret, bukan di tengah kotak fret. Suara jadi lebih bersih dan tidak berdengung.</li><li>Pakai ujung jari, kuku dipotong pendek.</li></ol><p>Jari tangan penekan sakit di awal. Itu normal; latihan 10 menit sehari lebih baik daripada 1 jam sekali.</p>"},
+{t:"Kunci pertama: Em dan Am",h:"<p>Buka tab Kunci dan lihat diagram <b>Em</b> dan <b>Am</b>. Em hanya butuh dua jari, jadi mulai dari situ.</p><ol><li>Pasang Em, petik satu per satu dari senar 6 ke 1. Semua harus bunyi jelas.</li><li>Kalau ada yang mati, geser jari sedikit dan tekan lebih ke ujung.</li><li>Pindah ke Am, lalu kembali ke Em. Pelan-pelan, 10 kali.</li></ol>"},
+{t:"Strumming dasar",h:"<p>Strumming = menggesek semua senar dengan tangan kanan. Hitung <b>1 2 3 4</b> dengan ketukan tetap, lalu gesek turun (↓) pada angka dan naik (↑) di antara angka.</p><div class=\"pat\">↓ ↓↑ ↑↓↑</div><p>Mulai dari satu kunci saja (Em), ulangi pola ini 2 menit tanpa berhenti. Konsisten lebih penting daripada cepat.</p>"},
+{t:"Lagu pertamamu",h:"<p>Hampir semua lagu pop memakai empat kunci ini secara berulang:</p><div class=\"pat\">G – D – Em – C</div><p>Satu kunci per birama (4 ketukan). Pasang pola strumming dari pelajaran sebelumnya. Kalau perpindahan masih lambat, berhenti di setiap kunci dan latih berpindah saja tanpa memetik.</p><p>Setelah lancar, coba urutan <b>C – G – Am – F</b>.</p>"}
+];
+var CH=[
+["C","x32010","032"+"0"+"1"],["G","320003","21 3"],["D","xx0232","123"],["Am","x02210","231"],["Em","022000","23"],["E","022100","231"],["A","x02220","234"],["Dm","xx0231","231"],["F mini","xx3211","341"]
+];
+var FING={"C":"x32 0 1","G":"21 . . . 3","D":"x x . 1 3 2","Am":"x . 2 3 1 .","Em":". 2 3 . . .","E":". 2 3 1 . .","A":"x . 1 2 3 .","Dm":"x x . 2 3 1","F mini":"x x 4 3 1 1"};
+var done={};try{done=JSON.parse(localStorage.getItem("gt")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("gt",JSON.stringify(done))}catch(e){}}
+function prog(){var n=LESSONS.filter(function(_,i){return done[i]}).length;document.getElementById("pb").style.width=(n/LESSONS.length*100)+"%";document.getElementById("pl").textContent=n+" dari "+LESSONS.length+" pelajaran selesai"}
+function drawL(){var el=document.getElementById("lessons");el.innerHTML="";LESSONS.forEach(function(l,i){
+ var d=document.createElement("details");
+ d.innerHTML="<summary>"+l.t+"<span class='ck'>"+(done[i]?"Selesai":"")+"</span></summary><div class='body'>"+l.h+"<button class='done"+(done[i]?" on":"")+"' data-i='"+i+"'>"+(done[i]?"Selesai":"Tandai selesai")+"</button></div>";
+ el.appendChild(d)});prog()}
+document.getElementById("lessons").addEventListener("click",function(e){var b=e.target.closest(".done");if(!b)return;var i=b.dataset.i;done[i]=!done[i];save();var open=[].map.call(document.querySelectorAll("#lessons details"),function(d){return d.open});drawL();[].forEach.call(document.querySelectorAll("#lessons details"),function(d,k){d.open=open[k]})});
+function svg(f){var s='<svg viewBox="0 0 110 130" role="img"><line class="l" x1="14" y1="24" x2="94" y2="24" stroke-width="4"/>';
+ for(var i=1;i<=4;i++)s+='<line class="l" x1="14" y1="'+(24+i*20)+'" x2="94" y2="'+(24+i*20)+'" stroke-width="1"/>';
+ for(i=0;i<6;i++){var x=14+i*16;s+='<line class="l" x1="'+x+'" y1="24" x2="'+x+'" y2="104" stroke-width="1"/>';var c=f[i];
+  if(c==="x")s+='<text x="'+x+'" y="16" text-anchor="middle">×</text>';
+  else if(c==="0")s+='<circle class="l" cx="'+x+'" cy="11" r="4" fill="none" stroke-width="1.5"/>';
+  else s+='<circle class="d" cx="'+x+'" cy="'+(24+(+c-.5)*20)+'" r="6.5"/>'}
+ return s+"</svg>"}
+document.getElementById("chords").innerHTML=CH.map(function(c){return '<div class="ch"><b>'+c[0]+'</b>'+svg(c[1])+'<small>'+FING[c[0]]+'</small></div>'}).join("");
+var TUN=[
+{n:"Standar",d:"Tuning paling umum, dipakai di hampir semua lagu pemula.",s:[["E",82.41],["A",110],["D",146.83],["G",196],["B",246.94],["E",329.63]]},
+{n:"Drop D",d:"Hanya senar 6 yang diturunkan satu nada penuh, dari E ke D. Power chord bisa dimainkan dengan satu jari.",s:[["D",73.42],["A",110],["D",146.83],["G",196],["B",246.94],["E",329.63]]},
+{n:"Drop C#",d:"Drop D yang diturunkan setengah nada di semua senar. Suara lebih berat dan senar terasa lebih kendur.",s:[["C#",69.30],["G#",103.83],["C#",138.59],["F#",185.00],["A#",233.08],["D#",311.13]]},
+{n:"Drop C",d:"Drop D yang diturunkan satu nada penuh di semua senar. Populer untuk rock dan metal.",s:[["C",65.41],["G",98.00],["C",130.81],["F",174.61],["A",220.00],["D",293.66]]}
+],ac,ST=[];
+function setT(k){ST=TUN[k].s.map(function(x,i){return [x[0],"Senar "+(6-i),x[1]]});
+ document.getElementById("tn").textContent=TUN[k].d+" Turunkan senar pelan-pelan agar tidak kendur mendadak.";
+ [].forEach.call(document.querySelectorAll("#tp button"),function(b,j){b.classList.toggle("on",j===k);b.setAttribute("aria-pressed",j===k)});
+ document.getElementById("strs").innerHTML=ST.map(function(s,i){return '<button class="s" data-i="'+i+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></button>'}).join("")}
+document.getElementById("tp").innerHTML=TUN.map(function(t,i){return '<button data-k="'+i+'">'+t.n+'</button>'}).join("");
+document.getElementById("tp").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setT(+b.dataset.k)});
+setT(0);
+var mst=null,mac=null,mt=0,mbuf;
+function pitch(b,sr){var n=b.length,r=0,i,k;for(i=0;i<n;i++)r+=b[i]*b[i];if(Math.sqrt(r/n)<.01)return -1;
+ var m=Math.floor(sr/55),c=new Float32Array(m);for(k=0;k<m;k++){var s=0;for(i=0;i<n-k;i++)s+=b[i]*b[i+k];c[k]=s}
+ var d=0;while(d<m-1&&c[d]>c[d+1])d++;
+ var mx=-1,mp=-1;for(k=d;k<m;k++)if(c[k]>mx){mx=c[k];mp=k}
+ if(mp<1||mp>=m-1)return -1;
+ var a=c[mp-1],bb=c[mp],g=c[mp+1],sh=(a-g)/(2*(a-2*bb+g)||1);
+ return sr/(mp+sh)}
+function show(f){var h=document.getElementById('mh');
+ if(f<0){h.textContent='Petik satu senar dan biarkan berbunyi.';return}
+ var bi=0,bd=1e9,dv=0;
+ ST.forEach(function(s,i){var ct=1200*Math.log(f/s[2])/Math.LN2,d=((ct+600)%1200+1200)%1200-600;if(Math.abs(d)<bd){bd=Math.abs(d);bi=i;dv=d}});
+ document.getElementById('mn').textContent=ST[bi][0];
+ document.getElementById('mc').textContent=ST[bi][1]+', '+(dv>0?'+':'')+Math.round(dv)+' cent';
+ var nd=document.getElementById('nd');nd.style.left=(50+Math.max(-50,Math.min(50,dv)))+'%';nd.classList.toggle('ok',bd<=5);
+ h.textContent=bd<=5?'Pas. Lanjut ke senar berikutnya.':dv<0?'Terlalu rendah. Kencangkan senar.':'Terlalu tinggi. Kendurkan senar.'}
+function micOff(){clearInterval(mt);if(mst)mst.getTracks().forEach(function(t){t.stop()});if(mac)mac.close();mst=mac=null;
+ var b=document.getElementById('mb');b.textContent='Aktifkan mikrofon';b.classList.remove('on');document.getElementById('mr').hidden=true}
+function micOn(){var me=document.getElementById('me');me.textContent='';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){me.textContent='Browser ini tidak mendukung mikrofon.';return}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(s){
+  mst=s;mac=new (window.AudioContext||window.webkitAudioContext)();if(mac.resume)mac.resume();
+  var an=mac.createAnalyser();an.fftSize=4096;mac.createMediaStreamSource(s).connect(an);mbuf=new Float32Array(an.fftSize);
+  var b=document.getElementById('mb');b.textContent='Matikan mikrofon';b.classList.add('on');
+  document.getElementById('mr').hidden=false;document.getElementById('mn').textContent='-';document.getElementById('mc').textContent='';show(-1);
+  mt=setInterval(function(){an.getFloatTimeDomainData(mbuf);show(pitch(mbuf,mac.sampleRate))},100);
+ }).catch(function(e){me.textContent=(e&&e.name==='NotAllowedError')?'Izin mikrofon ditolak. Aktifkan izin mikrofon di pengaturan browser atau aplikasi, lalu coba lagi.':'Mikrofon tidak bisa dipakai di sini. Coba buka halaman ini langsung di browser.'})}
+document.getElementById('mb').addEventListener('click',function(){if(mst)micOff();else micOn()});
+document.querySelector('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.t!=='t-tune'&&mst)micOff()});
+document.getElementById("strs").addEventListener("click",function(e){var b=e.target.closest(".s");if(!b)return;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.type="triangle";o.frequency.value=ST[b.dataset.i][2];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+2.5);
+ o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+2.6)}catch(err){}
+ b.classList.add("p");setTimeout(function(){b.classList.remove("p")},400)});
+document.querySelector("nav").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ [].forEach.call(document.querySelectorAll("nav button,section"),function(x){x.classList.remove("on")});
+ b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on");window.scrollTo(0,0)});
+drawL();
+</script>
+</body>
+</html>
